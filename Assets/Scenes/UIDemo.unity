@@ -454,6 +454,11 @@ MonoBehaviour:
   closeClue: {fileID: 2137331014}
   masterVolume: {fileID: 1429803620}
   fullscreen: {fileID: 1847772790}
+  galleryBackground: {fileID: 21300000, guid: 6df85d73a39498b468e586d81ca939e9, type: 3}
+  galleryFrame: {fileID: 21300000, guid: 8f477af09679f9741bdada07437e4493, type: 3}
+  galleryFrameHighlight: {fileID: 21300000, guid: 87004378bbc95a5409f82dd4a3115463, type: 3}
+  galleryFrameLocked: {fileID: 21300000, guid: 8f97292768445aa439ee3a2a6b6ee0db, type: 3}
+  galleryLock: {fileID: 21300000, guid: 018526d84e9b97c4fbaa068a6d51ef26, type: 3}
 --- !u!81 &105533201
 AudioListener:
   m_ObjectHideFlags: 0

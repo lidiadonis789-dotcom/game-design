@@ -121,9 +121,12 @@ namespace CountyMystery.Editor
             Action(settings, "Apply", "应用", 138, -155, ui.ApplySettings);
 
             Transform gallery = ui.gallery.transform;
+            ui.galleryBackground = SpriteAt(Board + "Wall");
+            ui.galleryFrame = SpriteAt("Gallery/Components/ThumbnailFrame_Normal");
+            ui.galleryFrameHighlight = SpriteAt("Gallery/Components/ThumbnailFrame_Highlight");
+            ui.galleryFrameLocked = SpriteAt("Gallery/Components/ThumbnailFrame_Locked");
+            ui.galleryLock = SpriteAt("Shared/Icons/Lock_Normal");
             Label(gallery, "Title", "画廊", 420, 85, 0, 262, 56);
-            ColorBlockImage(gallery, "Alley", 470, 275, -252, 28, Color.white).preserveAspect = true;
-            ColorBlockImage(gallery, "Black Cat", 470, 275, 252, 28, Color.white).preserveAspect = true;
             Action(gallery, "Back", "返回", 0, -255, ui.ShowMainMenu);
 
             Transform achievements = ui.achievements.transform;
