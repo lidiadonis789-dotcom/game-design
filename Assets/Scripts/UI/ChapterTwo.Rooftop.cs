@@ -1,0 +1,65 @@
+using static CountyMystery.UI.ChapterOne;
+using Color = UnityEngine.Color;
+
+namespace CountyMystery.UI
+{
+    internal static partial class ChapterTwo
+    {
+        private const string Rooftop = Art + "SchoolRoof";
+
+        internal static readonly Node RooftopEarring = new Node("2-5", "天台与耳环", "周二中午",
+            "我抱着饭盒上了天台，想等楼下吃完饭再回去。", Rooftop,
+            new Shot("通往天台的楼梯 · 周二中午", Art + "RoofStairs", Ming, null, Color.white,
+                new Beat(Voice.Narration, "楼下有同学喊着让别人帮忙占座，饭勺碰着饭盒。我抱着饭盒上楼，推开天台门。", "Footsteps", Motion.Step),
+                new Beat(Voice.Thought, "等楼下吃完了再回去。这里没人。")),
+            new Shot("教学楼天台", Rooftop, Ming, null, Color.white,
+                new Beat(Voice.Narration, "风吹动旧晾衣杆上的夹子。夹子碰着铁杆，响了几下。", Sfx + "RoofWind", codex: CodexCue.Roof),
+                new Beat(Voice.Narration, "我刚把饭盒放在台阶上，身后的门就被推开了。", "Latch")),
+            new Shot("教学楼天台 · 门口", Rooftop, Ming, Ghost, Color.white,
+                new Beat(Voice.Narration, "胖子鬼挡住门口。我站起来，饭盒盖滚下一级台阶。", Sfx + "TinClatter"),
+                new Beat(Voice.XiaoMing, "我这就走……"),
+                new Beat(Voice.Narration, "胖子鬼朝前一冲。布料猛地绷紧了。", Sfx + "FabricPull", Motion.ScreenJolt),
+                new Beat(Voice.Narration, "我脚下一空。校服后领挂在晾衣杆上，勒得我抬不起下巴。")),
+            new Shot("教学楼天台 · 矮墙边", Art + "RooftopGrip", null, null, Color.white,
+                new Beat(Voice.Narration, "晾衣杆往外一歪，一头卡在天台边的矮墙里，另一头伸出楼外。杆子撞上水泥边，发出一声闷响。", Sfx + "TinClatter", Motion.ScreenShake),
+                new Beat(Voice.Narration, "我两手抓住铁杆。风从裤腿里灌进去，鞋尖在墙上蹭了一下，没踩住。", Sfx + "RoofWind"),
+                new Beat(Voice.Thought, "别往下看。"),
+                new Beat(Voice.Thought, "手不能松。"),
+                new Beat(Voice.XiangQingStairs, "天台上谁在？")),
+            new Shot("教学楼天台 · 门口", Rooftop, null, Ghost, Color.white,
+                new Beat(Voice.Narration, "天台门撞开。胖子鬼从旁边退走。脚步声跑近，又突然停住。", "Chase", Motion.RightRecoil)),
+            new Shot("教学楼天台 · 矮墙边", Art + "RooftopGrip", null, null, Color.white,
+                new Beat(Voice.XiangQing, "小明，看我。听得见吗？"),
+                new Beat(Voice.XiaoMing, "……听得见。"),
+                new Beat(Voice.XiangQing, "好。手先别动，我够得着你。"),
+                new Beat(Voice.Narration, "我还攥着铁杆，听见衣袖擦过矮墙。", Sfx + "FabricPull"),
+                new Beat(Voice.XiangQing, "抓到你了。慢点，往我这边来。")),
+            new Shot("教学楼天台", null, null, null, Color.white,
+                new Beat(Voice.Narration, "鞋底重新碰到地面。晾衣杆在墙沿上弹了一下，余音被风吹散。", Sfx + "TinClatter", codex: CodexCue.RoofRescue)),
+            new Shot("教学楼天台", Rooftop, Ming, Teacher, Color.white,
+                new Beat(Voice.Narration, "我坐在地上，手还合着。掰开两根手指，才发现掌心被铁杆蹭了一道灰。"),
+                new Beat(Voice.XiangQing, "先坐着。等腿有劲了，我们再下去。"),
+                new Beat(Voice.Narration, "天台上只剩风声。", Sfx + "RoofWind"),
+                new Beat(Voice.XiaoMing, "……饭盒。"),
+                new Beat(Voice.XiangQing, "我看见了，在门边。盖子也在，我给你捡。")),
+            new Shot("教师办公室 · 午休", Office, Ming, Xu, Color.white,
+                new Beat(Voice.Narration, "我的饭盒放在桌角。徐莉拉开抽屉，钥匙和几支笔在里面碰来碰去。", Sfx + "Drawer"),
+                new Beat(Voice.XuLi, "向老师，你中午见没见过我那只耳环？今早出门还戴着，吃饭的时候一摸，少了一只。"),
+                new Beat(Voice.XiangQing, "你回来以后去过哪几张桌子？"),
+                new Beat(Voice.XuLi, "就我自己这儿。刚才还把包倒了一遍，连去年夹进去的发票都找出来了。"),
+                new Beat(Voice.Narration, "徐莉弯腰看桌底。我低下视线。窗光落进两张办公桌之间的缝里，有个东西闪了一下。", motion: Motion.Look),
+                new Beat(Voice.XiaoMing, "徐老师，这里……好像有一个。"),
+                new Beat(Voice.Narration, "我蹲下去，用指尖把它拨出来。")),
+            new Shot("教师办公室 · 耳环", Art + "StainedEarringCloseUp", null, null, Color.white,
+                new Beat(Voice.Narration, "耳环的一侧沾着一小点暗红。"),
+                new Beat(Voice.Thought, "那是血吗？")),
+            new Shot("教师办公室 · 午休", Office, Ming, Xu, Color.white,
+                new Beat(Voice.XuLi, "我看看。对，是我那只。难怪找不着，掉到这儿来了。"),
+                new Beat(Voice.Narration, "徐莉抽了张纸巾，把耳环接过去包好，放进抽屉。", Sfx + "Paper", codex: CodexCue.OfficeEarring),
+                new Beat(Voice.XuLi, "谢谢啊，小明。那条缝我刚刚都没往里看。")),
+            new Shot("教师办公室 · 午休", Office, Ming, Teacher, Color.white,
+                new Beat(Voice.Narration, "抽屉合上。向青把饭盒往我这边推了推。", Sfx + "Drawer"),
+                new Beat(Voice.XiangQing, "盖子擦过了。你还想吃的话，打开看看，饭撒得不多。"),
+                new Beat(Voice.Narration, "我把饭盒挪到面前。筷子在盖子上滑了一下。我伸手去扶，手指还在抖。", Sfx + "TinClatter", Motion.Stumble)));
+    }
+}
