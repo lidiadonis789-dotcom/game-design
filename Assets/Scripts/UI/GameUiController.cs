@@ -14,6 +14,7 @@ namespace CountyMystery.UI
         public Button enterClue, closeClue;
         public Slider masterVolume;
         public Toggle fullscreen;
+        public Sprite galleryBackground, galleryFrame, galleryFrameHighlight, galleryFrameLocked, galleryLock;
         private const string NewGameStartedKey = "CountyMystery.NewGameStarted";
         private const string PrologueCompleteKey = "CountyMystery.PrologueComplete";
         private const string ChapterOneProgressKey = "CountyMystery.ChapterOne.CompletedNodes";
@@ -47,6 +48,10 @@ namespace CountyMystery.UI
         private CodexSection codexSection;
         private CodexProgress codexProgress;
         private CodexNotices codexNotices;
+        private GalleryProgress galleryProgress;
+        private GallerySection gallerySection;
+        private BackgroundMusic backgroundMusic;
+        internal BackgroundMusic Music => backgroundMusic;
 
         public static Font CreateChineseFont()
         {
@@ -76,6 +81,7 @@ namespace CountyMystery.UI
             MenuHoverLight.Attach(mainMenu.transform);
             completedNodes = Mathf.Clamp(PlayerPrefs.GetInt(ChapterOneProgressKey), 0, StoryRoute.Nodes.Length);
             codexProgress = new CodexProgress(completedNodes);
+            galleryProgress = new GalleryProgress(completedNodes);
             BuildFirstRunPrompt();
             BuildCodexCards();
             PositionBackButtons();
@@ -91,12 +97,18 @@ namespace CountyMystery.UI
             chapterMap = new ChapterOneMap(storyMap.transform, this, systemFont, cluePin);
             chapterView = new ChapterOneView(dialogue.transform, systemFont, this);
             codexNotices = new CodexNotices(dialogue.transform, this, systemFont);
-            gallery.transform.Find("Alley").GetComponent<Image>().sprite = ChapterOneView.Load("AlleyCG");
-            gallery.transform.Find("Black Cat").GetComponent<Image>().sprite = ChapterOneView.Load("BlackCatCG");
+            backgroundMusic = BackgroundMusic.Attach(transform);
+            gallerySection = new GallerySection(gallery.transform, systemFont, this, galleryProgress);
+        }
+
+        private void Update()
+        {
+            if (current == gallery) gallerySection?.HandleInput();
         }
 
         private void OnDestroy()
         {
+            masterVolume.onValueChanged.RemoveListener(PreviewMasterVolume);
             chapterMap?.Dispose();
             if (menuFont != null) Destroy(menuFont);
             if (systemFont != null && systemFont != Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"))
@@ -107,6 +119,7 @@ namespace CountyMystery.UI
         {
             masterVolume.SetValueWithoutNotify(PlayerPrefs.GetFloat("UI.MasterVolume", 1f));
             AudioListener.volume = masterVolume.value;
+            masterVolume.onValueChanged.AddListener(PreviewMasterVolume);
             fullscreen.SetIsOnWithoutNotify(PlayerPrefs.GetInt("UI.Fullscreen", Screen.fullScreen ? 1 : 0) == 1);
             if (fullscreen.isOn || PlayerPrefs.HasKey("UI.Fullscreen")) SetFullscreen(fullscreen.isOn);
             ShowMainMenu();
@@ -119,7 +132,30 @@ namespace CountyMystery.UI
             foreach (GameObject page in new[] { mainMenu, storyMap, dialogue, codex, settings, gallery, achievements, prologue?.Page })
                 if (page != null) page.SetActive(page == screen);
             current = screen;
+            UpdateBackgroundMusic(screen);
         }
+
+        private void UpdateBackgroundMusic(GameObject screen)
+        {
+            if (backgroundMusic == null || screen == settings) return;
+            if (screen == gallery)
+                backgroundMusic.PlayAlbum();
+            else if (screen == mainMenu)
+                backgroundMusic.Play(BackgroundMusic.Theme.Menu);
+            else if (screen == prologue?.Page)
+                backgroundMusic.Play(BackgroundMusic.Theme.Arrival);
+            else if (screen == dialogue && activeNode >= 0)
+            {
+                ChapterOne.Node node = StoryRoute.Nodes[activeNode];
+                ChapterOne.Shot shot = node.Shots[shotIndex];
+                backgroundMusic.Play(MusicCatalog.ForStory(node, shot, shot.Beats[beatIndex]));
+            }
+            else
+                backgroundMusic.Play(screen == storyMap ? BackgroundMusic.Theme.Mystery :
+                    screen == achievements ? BackgroundMusic.Theme.Ending : BackgroundMusic.Theme.Memories);
+        }
+
+        private void PreviewMasterVolume(float value) => AudioListener.volume = Mathf.Clamp01(value);
 
         public void ShowMainMenu()
         {
@@ -277,7 +313,12 @@ namespace CountyMystery.UI
             selectedNode = -1;
             if (clueDetails != null) clueDetails.SetActive(false);
         }
-        public void ShowGallery() => Show(gallery);
+        public void ShowGallery()
+        {
+            returnScreen = null;
+            Show(gallery);
+            gallerySection?.Display(unlockAllNodes);
+        }
         public void ShowAchievements() => Show(achievements);
 
         public void OpenCodex()
@@ -421,6 +462,8 @@ namespace CountyMystery.UI
 
         public void Back()
         {
+            if (current == settings) AudioListener.volume = PlayerPrefs.GetFloat("UI.MasterVolume", 1f);
+            if (current == gallery && gallerySection != null && gallerySection.ClosePreview()) return;
             if (current == codex && codexCategory >= 0)
             {
                 SelectCodexCategory(-1);
@@ -557,8 +600,10 @@ namespace CountyMystery.UI
             ChapterOne.Node node = StoryRoute.Nodes[activeNode];
             ChapterOne.Shot shot = node.Shots[shotIndex];
             ChapterOne.Beat beat = shot.Beats[beatIndex];
+            backgroundMusic.Play(MusicCatalog.ForStory(node, shot, beat));
             if (beat.Voice == ChapterOne.Voice.EndingTitle) SaveCompletion(activeNode + 1);
             chapterView.ShowBeat(node, shot, beat, newShot, AdvanceAction(), beatNumber, beatTotal);
+            if (newShot) galleryProgress.Discover(shot.Background);
             codexProgress.Discover(beat.Codex, codexNotices.Enqueue);
         }
 
